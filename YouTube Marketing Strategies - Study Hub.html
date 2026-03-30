@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)file:///C:/Users/giacomis/Desktop/youtube_marketing_study_hub.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Marketing Strategies - Study Hub</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f8f8f8;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid #3b82f6;
+        }
+
+        .header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 8px;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mode-btn {
+            padding: 12px 18px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .mode-btn:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .mode-btn.active {
+            border-color: #3b82f6;
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        .mode-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .mode-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .question-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1f2937;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            padding: 12px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            background: white;
+        }
+
+        .option:hover:not(.disabled) {
+            border-color: #3b82f6;
+            background: #f3f4f6;
+        }
+
+        .option.selected {
+            border-color: #3b82f6;
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        .option.correct {
+            border-color: #10b981;
+            background: #ecfdf5;
+            color: #047857;
+            font-weight: 500;
+        }
+
+        .option.incorrect {
+            border-color: #ef4444;
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            border-left: 4px solid;
+        }
+
+        .feedback.correct {
+            border-left-color: #10b981;
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        .feedback.incorrect {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #3b82f6;
+            transition: width 0.3s ease;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: #f9fafb;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: #3b82f6;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .glossary-item {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+
+        .glossary-item:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+        }
+
+        .glossary-term {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+
+        .glossary-def {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 0;
+            display: none;
+            line-height: 1.6;
+        }
+
+        .glossary-item.expanded .glossary-def {
+            display: block;
+        }
+
+        .btn-primary {
+            padding: 11px 18px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            box-shadow: 0 4px 6px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .scenario-item {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+
+        .scenario-title {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #1f2937;
+        }
+
+        .scenario-desc {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .scenario-challenge {
+            background: #f3f4f6;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 12px;
+            border-left: 3px solid #3b82f6;
+            line-height: 1.6;
+        }
+
+        .scenario-challenge strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #1f2937;
+        }
+
+        .result-text {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 12px;
+            font-style: italic;
+        }
+
+        .analytics-panel {
+            margin-bottom: 2rem;
+        }
+
+        .analytics-panel h4 {
+            color: #1f2937;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 8px;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 15px;
+        }
+
+        .completion-message {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f0f9ff 0%, #fef3c7 100%);
+            border-radius: 12px;
+            border: 1px solid #bfdbfe;
+            margin: 1rem 0;
+        }
+
+        .completion-message h2 {
+            color: #1f2937;
+            margin-top: 0;
+        }
+
+        .completion-message p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #6b7280;
+            font-size: 12px;
+            border-top: 1px solid #e5e7eb;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .mode-selector {
+                flex-direction: column;
+                margin: 1.5rem 0;
+            }
+
+            .mode-btn {
+                width: 100%;
+            }
+
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📺 YouTube Marketing Strategies</h1>
+        <p>Interactive Study Hub — Chapter Review &amp; Assessment</p>
+    </div>
+
+    <div class="container" style="padding-top: 1.5rem; padding-bottom: 2rem;">
+        <div class="mode-selector">
+            <button class="mode-btn active" onclick="switchMode(event, &#39;quiz&#39;)">📝 Quiz</button>
+            <button class="mode-btn" onclick="switchMode(event, &#39;glossary&#39;)">📚 Glossary</button>
+            <button class="mode-btn" onclick="switchMode(event, &#39;scenarios&#39;)">💡 Scenarios</button>
+            <button class="mode-btn" onclick="switchMode(event, &#39;analytics&#39;)">📊 Key Metrics</button>
+        </div>
+
+        <!-- QUIZ MODE -->
+        <div class="mode-content active" id="quiz">
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="quiz-score">0</div>
+                    <div class="stat-label">Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="quiz-question">1/10</div>
+                    <div class="stat-label">Progress</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="quiz-percent">0%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress" style="width: 10%;"></div>
+            </div>
+
+            <div id="quiz-container"><div class="question-card">
+                <div class="question-text">Question 1: In what year was YouTube purchased by Google?</div>
+                <div class="options"><div class="option" onclick="selectAnswer(0)" id="opt-0">2004</div><div class="option" onclick="selectAnswer(1)" id="opt-1">2005</div><div class="option" onclick="selectAnswer(2)" id="opt-2">2006</div><div class="option" onclick="selectAnswer(3)" id="opt-3">2007</div></div></div></div>
+        </div>
+
+        <!-- GLOSSARY MODE -->
+        <div class="mode-content" id="glossary">
+            <div class="card">
+                <h3 style="margin-top: 0; color: #1f2937;">YouTube &amp; Marketing Terminology</h3>
+                <p style="font-size: 14px; color: #6b7280; margin-bottom: 0;">Click any term to expand the definition</p>
+            </div>
+            <div id="glossary-list"><div class="glossary-item" onclick="toggleGlossaryItem(this)">
+                    <div class="glossary-term">Impressions</div>
+                    <div class="glossary-def">The number of times a video appears as a thumbnail in front of a viewer, across any traffic source (search, playlists, recommendations).</div>
+                </div><div class="glossary-item" onclick="toggleGlossaryItem(this)">
+                    <div class="glossary-term">Click-Through Rate (CTR)</div>
+                    <div class="glossary-def">The percentage of users who click on a video after seeing its thumbnail. A higher CTR indicates better thumbnail optimization.</div>
+                </div><div class="glossary-item" onclick="toggleGlossaryItem(this)">
+                    <div class="glossary-term">Watch Time</div>
+                    <div class="glossary-def">The total amount of time (in hours) that viewers spend watching content on a channel. Indicates audience engagement.</div>
+                </div><div class="glossary-item" onclick="toggleGlossaryItem(this)">
+                    <div class="glossary-term">Average View Duration</div>
+                    <div class="glossary-def">The average amount of time each viewer spends watching videos on a channel. Useful for measuring overall content engagement.</div>
+                </div><div class="glossary-item" onclick="toggleGlossaryItem(this)">
+                    <div class="glossary-term">Traffic Source</div>
+                    <div class="glossary-def">The different ways users find a channel's content, including search, playlists, recommended videos, and external sources.</div>
+                </div><div class="glossary-item" onclick="toggleGlossaryItem(this)">
+                    <div class="glossary-term">Content Gap</div>
+                    <div class="glossary-def">A situation where users search for content on YouTube but cannot find videos that satisfy that query—an opportunity to create new content.</div>
+                </div><div class="glossary-item" onclick="toggleGlossaryItem(this)">
+                    <div class="glossary-term">Skippable In-stream Ad</div>
+                    <div class="glossary-def">A video ad that runs before or during other videos and can be skipped after 5 seconds. Advertisers are charged only if watched for 30+ seconds or clicked.</div>
+                </div><div class="glossary-item" onclick="toggleGlossaryItem(this)">
+                    <div class="glossary-term">Non-skippable In-stream Ad</div>
+                    <div class="glossary-def">A video ad that plays before or during other content and cannot be skipped. Charged on a CPM (cost-per-thousand) basis.</div>
+                </div><div class="glossary-item" onclick="toggleGlossaryItem(this)">
+                    <div class="glossary-term">Display Ad</div>
+                    <div class="glossary-def">An image-based advertisement that appears to the right of the video player on YouTube video pages.</div>
+                </div><div class="glossary-item" onclick="toggleGlossaryItem(this)">
+                    <div class="glossary-term">Overlay Ad</div>
+                    <div class="glossary-def">A text-based ad that appears as a minimally intrusive pop-up at the bottom of a video player.</div>
+                </div><div class="glossary-item" onclick="toggleGlossaryItem(this)">
+                    <div class="glossary-term">YouTube Partner Program</div>
+                    <div class="glossary-def">A monetization program requiring 1000 subscribers and either 4000 watch hours (12 months) or 10 million Shorts views (90 days). Includes analytics tools and revenue sharing.</div>
+                </div><div class="glossary-item" onclick="toggleGlossaryItem(this)">
+                    <div class="glossary-term">Thumbnail</div>
+                    <div class="glossary-def">A still image from a video that serves as a preview to attract viewers. YouTube thumbnails favor bright colors and large text.</div>
+                </div></div>
+        </div>
+
+        <!-- SCENARIOS MODE -->
+        <div class="mode-content" id="scenarios">
+            <div class="card">
+                <h3 style="margin-top: 0; color: #1f2937;">Real-World Marketing Challenges</h3>
+                <p style="font-size: 14px; color: #6b7280; margin-bottom: 0;">Analyze scenarios and apply chapter concepts</p>
+            </div>
+            <div id="scenarios-list"><div class="scenario-item">
+                    <div class="scenario-title">The Viral Campaign Opportunity</div>
+                    <div class="scenario-desc">You're marketing a new eco-friendly water bottle brand.</div>
+                    <div class="scenario-challenge"><strong>Challenge:</strong> How would you apply lessons from the 'Dumb Ways to Die' campaign to create content that encourages sharing and parodies?</div>
+                    <p style="font-size: 13px; color: #6b7280; margin: 12px 0; font-style: italic;">💡 Think about: cute characters, shareability, catchy elements, multi-platform distribution</p>
+                    <p style="font-size: 12px; color: #9ca3af; margin-top: 12px;">Think about how chapter concepts apply to this scenario.</p>
+                </div><div class="scenario-item">
+                    <div class="scenario-title">Analytics Deep Dive</div>
+                    <div class="scenario-desc">Your channel has 50k subscribers but watch time has dropped 30% over the last month.</div>
+                    <div class="scenario-challenge"><strong>Challenge:</strong> Which YouTube Studio analytics would you check first, and what might low watch time indicate?</div>
+                    <p style="font-size: 13px; color: #6b7280; margin: 12px 0; font-style: italic;">💡 Check: Average View Duration, Content panel metrics, traffic sources</p>
+                    <p style="font-size: 12px; color: #9ca3af; margin-top: 12px;">Think about how chapter concepts apply to this scenario.</p>
+                </div><div class="scenario-item">
+                    <div class="scenario-title">Ad Spend Decision</div>
+                    <div class="scenario-desc">You have a $5000 monthly ad budget to promote your fitness course.</div>
+                    <div class="scenario-challenge"><strong>Challenge:</strong> Would you use skippable or non-skippable in-stream ads? Why? What's your targeting strategy?</div>
+                    <p style="font-size: 13px; color: #6b7280; margin: 12px 0; font-style: italic;">💡 Consider: CPM vs. CPC pricing, audience already interested in fitness, first 5 seconds impact</p>
+                    <p style="font-size: 12px; color: #9ca3af; margin-top: 12px;">Think about how chapter concepts apply to this scenario.</p>
+                </div><div class="scenario-item">
+                    <div class="scenario-title">Content Optimization Challenge</div>
+                    <div class="scenario-desc">Your tutorial videos get high impressions but low CTR (2%).</div>
+                    <div class="scenario-challenge"><strong>Challenge:</strong> What elements should you focus on improving, and how would you test changes?</div>
+                    <p style="font-size: 13px; color: #6b7280; margin: 12px 0; font-style: italic;">💡 Thumbnails convey meaning, titles need keyword optimization, A/B test designs</p>
+                    <p style="font-size: 12px; color: #9ca3af; margin-top: 12px;">Think about how chapter concepts apply to this scenario.</p>
+                </div><div class="scenario-item">
+                    <div class="scenario-title">Sensitive Subject Matter</div>
+                    <div class="scenario-desc">Your brand wants to create an ad addressing a serious social issue to build brand awareness.</div>
+                    <div class="scenario-challenge"><strong>Challenge:</strong> Based on the Pepsi case study, what approach would you recommend?</div>
+                    <p style="font-size: 13px; color: #6b7280; margin: 12px 0; font-style: italic;">💡 Context matters; avoid trivializing; show genuine understanding of the issue</p>
+                    <p style="font-size: 12px; color: #9ca3af; margin-top: 12px;">Think about how chapter concepts apply to this scenario.</p>
+                </div></div>
+        </div>
+
+        <!-- ANALYTICS MODE -->
+        <div class="mode-content" id="analytics">
+            <div class="card">
+                <h3 style="margin-top: 0; color: #1f2937;">Key Metrics &amp; Analytics</h3>
+                <p style="font-size: 14px; color: #6b7280; margin-bottom: 0;">YouTube Studio panels and performance measurement</p>
+            </div>
+            <div id="analytics-content"><div class="analytics-panel">
+                    <h4>Overview Panel</h4><div class="glossary-item" onclick="this.classList.toggle(&#39;expanded&#39;)">
+                        <div class="glossary-term">Views</div>
+                        <div class="glossary-def">Total number of times videos were watched for at least 30 seconds. Indicates overall popularity.</div>
+                    </div><div class="glossary-item" onclick="this.classList.toggle(&#39;expanded&#39;)">
+                        <div class="glossary-term">Watch Time</div>
+                        <div class="glossary-def">Total hours viewers spent watching. Measured in hours; key indicator of audience engagement.</div>
+                    </div><div class="glossary-item" onclick="this.classList.toggle(&#39;expanded&#39;)">
+                        <div class="glossary-term">Subscribers</div>
+                        <div class="glossary-def">Change in channel subscriptions over a period. Growth indicates viewer interest and satisfaction.</div>
+                    </div></div><div class="analytics-panel">
+                    <h4>Content Panel</h4><div class="glossary-item" onclick="this.classList.toggle(&#39;expanded&#39;)">
+                        <div class="glossary-term">Impressions</div>
+                        <div class="glossary-def">Number of times video thumbnails appeared to viewers. Not the same as views.</div>
+                    </div><div class="glossary-item" onclick="this.classList.toggle(&#39;expanded&#39;)">
+                        <div class="glossary-term">Click-Through Rate</div>
+                        <div class="glossary-def">Percentage of viewers who clicked after seeing the thumbnail. Higher CTR = better optimization.</div>
+                    </div><div class="glossary-item" onclick="this.classList.toggle(&#39;expanded&#39;)">
+                        <div class="glossary-term">Average View Duration</div>
+                        <div class="glossary-def">Average time each viewer spends watching. Indicates content engagement quality.</div>
+                    </div><div class="glossary-item" onclick="this.classList.toggle(&#39;expanded&#39;)">
+                        <div class="glossary-term">Traffic Source</div>
+                        <div class="glossary-def">How viewers find content (search, recommendations, playlists, external). Critical for strategy.</div>
+                    </div></div><div class="analytics-panel">
+                    <h4>Audience Panel</h4><div class="glossary-item" onclick="this.classList.toggle(&#39;expanded&#39;)">
+                        <div class="glossary-term">Audience Demographics</div>
+                        <div class="glossary-def">Age, gender, geography, and language data about viewers. Found in Audience panel.</div>
+                    </div></div></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>YouTube Marketing Strategies Study Hub | Created for Oxford High School Computer Science</p>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "In what year was YouTube purchased by Google?",
+                options: ["2004", "2005", "2006", "2007"],
+                correct: 2,
+                explanation: "YouTube was created in 2005 and purchased by Google in 2006."
+            },
+            {
+                question: "What is the minimum watch time requirement for the YouTube Partner Program (12-month option)?",
+                options: ["1000 watch hours", "2000 watch hours", "4000 watch hours", "8000 watch hours"],
+                correct: 2,
+                explanation: "Channels need 1000 subscribers AND either 4000 watch hours in the last 12 months, OR 10 million Shorts views in the last 90 days."
+            },
+            {
+                question: "How long can viewers skip a skippable in-stream ad before it charges the advertiser?",
+                options: ["After 3 seconds", "After 5 seconds", "After 10 seconds", "Never—always charged"],
+                correct: 1,
+                explanation: "Skippable in-stream ads can be skipped after 5 seconds. You're only charged if the ad is clicked or watched for more than 30 seconds before skipping."
+            },
+            {
+                question: "What does CTR stand for in YouTube analytics?",
+                options: ["Content Transmission Rate", "Click-Through Rate", "Content Track Record", "Conversion Time Rate"],
+                correct: 1,
+                explanation: "CTR (Click-Through Rate) tracks the percentage of users who click on a video after seeing its thumbnail."
+            },
+            {
+                question: "How many characters are initially displayed in a YouTube video description before viewers must click 'Show More'?",
+                options: ["50 characters", "100 characters", "150 characters", "200 characters"],
+                correct: 1,
+                explanation: "Only the first 100 characters of a video description are initially displayed. Important links and CTAs should appear within these first 100 characters."
+            },
+            {
+                question: "What length are YouTube Shorts designed to be?",
+                options: ["15-30 seconds", "15-60 seconds", "30-90 seconds", "60-120 seconds"],
+                correct: 1,
+                explanation: "YouTube Shorts are 15-60 second videos, vertically oriented and designed for mobile viewing."
+            },
+            {
+                question: "YouTube's recommended videos feature uses which of the following to personalize suggestions?",
+                options: ["Only previous uploads", "Only subscription history", "Viewing history AND Google search history", "Random selection"],
+                correct: 2,
+                explanation: "YouTube integrates a user's viewing history on YouTube along with their Google search history to determine recommended videos."
+            },
+            {
+                question: "Non-skippable in-stream ads are charged on which basis?",
+                options: ["Cost-per-click (CPC)", "Cost-per-acquisition (CPA)", "Cost-per-mille (CPM)", "Flat daily rate"],
+                correct: 2,
+                explanation: "Non-skippable ads are paid on a CPM (cost-per-mille) basis—you're charged for every thousand views regardless of clicks."
+            },
+            {
+                question: "What does YouTube count as a single 'view'?",
+                options: ["Any video click", "At least 10 seconds watched", "At least 30 seconds watched", "Full video completion"],
+                correct: 2,
+                explanation: "YouTube counts a view when a user watches at least 30 seconds of a video."
+            },
+            {
+                question: "What was the main criticism of the Pepsi ad featuring Kendall Jenner?",
+                options: ["Poor production quality", "Trivializing complex social issues like racial injustice", "Too long", "Not enough product placement"],
+                correct: 1,
+                explanation: "Critics pointed out that the ad attempted to capitalize on the Black Lives Matter movement by suggesting a gesture like offering Pepsi could solve deep-rooted societal issues."
+            }
+        ];
+
+        const glossaryData = [
+            { term: "Impressions", definition: "The number of times a video appears as a thumbnail in front of a viewer, across any traffic source (search, playlists, recommendations)." },
+            { term: "Click-Through Rate (CTR)", definition: "The percentage of users who click on a video after seeing its thumbnail. A higher CTR indicates better thumbnail optimization." },
+            { term: "Watch Time", definition: "The total amount of time (in hours) that viewers spend watching content on a channel. Indicates audience engagement." },
+            { term: "Average View Duration", definition: "The average amount of time each viewer spends watching videos on a channel. Useful for measuring overall content engagement." },
+            { term: "Traffic Source", definition: "The different ways users find a channel's content, including search, playlists, recommended videos, and external sources." },
+            { term: "Content Gap", definition: "A situation where users search for content on YouTube but cannot find videos that satisfy that query—an opportunity to create new content." },
+            { term: "Skippable In-stream Ad", definition: "A video ad that runs before or during other videos and can be skipped after 5 seconds. Advertisers are charged only if watched for 30+ seconds or clicked." },
+            { term: "Non-skippable In-stream Ad", definition: "A video ad that plays before or during other content and cannot be skipped. Charged on a CPM (cost-per-thousand) basis." },
+            { term: "Display Ad", definition: "An image-based advertisement that appears to the right of the video player on YouTube video pages." },
+            { term: "Overlay Ad", definition: "A text-based ad that appears as a minimally intrusive pop-up at the bottom of a video player." },
+            { term: "YouTube Partner Program", definition: "A monetization program requiring 1000 subscribers and either 4000 watch hours (12 months) or 10 million Shorts views (90 days). Includes analytics tools and revenue sharing." },
+            { term: "Thumbnail", definition: "A still image from a video that serves as a preview to attract viewers. YouTube thumbnails favor bright colors and large text." }
+        ];
+
+        const scenariosData = [
+            {
+                title: "The Viral Campaign Opportunity",
+                description: "You're marketing a new eco-friendly water bottle brand.",
+                challenge: "How would you apply lessons from the 'Dumb Ways to Die' campaign to create content that encourages sharing and parodies?",
+                hint: "Think about: cute characters, shareability, catchy elements, multi-platform distribution"
+            },
+            {
+                title: "Analytics Deep Dive",
+                description: "Your channel has 50k subscribers but watch time has dropped 30% over the last month.",
+                challenge: "Which YouTube Studio analytics would you check first, and what might low watch time indicate?",
+                hint: "Check: Average View Duration, Content panel metrics, traffic sources"
+            },
+            {
+                title: "Ad Spend Decision",
+                description: "You have a $5000 monthly ad budget to promote your fitness course.",
+                challenge: "Would you use skippable or non-skippable in-stream ads? Why? What's your targeting strategy?",
+                hint: "Consider: CPM vs. CPC pricing, audience already interested in fitness, first 5 seconds impact"
+            },
+            {
+                title: "Content Optimization Challenge",
+                description: "Your tutorial videos get high impressions but low CTR (2%).",
+                challenge: "What elements should you focus on improving, and how would you test changes?",
+                hint: "Thumbnails convey meaning, titles need keyword optimization, A/B test designs"
+            },
+            {
+                title: "Sensitive Subject Matter",
+                description: "Your brand wants to create an ad addressing a serious social issue to build brand awareness.",
+                challenge: "Based on the Pepsi case study, what approach would you recommend?",
+                hint: "Context matters; avoid trivializing; show genuine understanding of the issue"
+            }
+        ];
+
+        const analyticsData = [
+            {
+                metric: "Views",
+                definition: "Total number of times videos were watched for at least 30 seconds. Indicates overall popularity.",
+                panel: "Overview"
+            },
+            {
+                metric: "Watch Time",
+                definition: "Total hours viewers spent watching. Measured in hours; key indicator of audience engagement.",
+                panel: "Overview"
+            },
+            {
+                metric: "Subscribers",
+                definition: "Change in channel subscriptions over a period. Growth indicates viewer interest and satisfaction.",
+                panel: "Overview"
+            },
+            {
+                metric: "Impressions",
+                definition: "Number of times video thumbnails appeared to viewers. Not the same as views.",
+                panel: "Content"
+            },
+            {
+                metric: "Click-Through Rate",
+                definition: "Percentage of viewers who clicked after seeing the thumbnail. Higher CTR = better optimization.",
+                panel: "Content"
+            },
+            {
+                metric: "Average View Duration",
+                definition: "Average time each viewer spends watching. Indicates content engagement quality.",
+                panel: "Content"
+            },
+            {
+                metric: "Audience Demographics",
+                definition: "Age, gender, geography, and language data about viewers. Found in Audience panel.",
+                panel: "Audience"
+            },
+            {
+                metric: "Traffic Source",
+                definition: "How viewers find content (search, recommendations, playlists, external). Critical for strategy.",
+                panel: "Content"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = [];
+
+        function switchMode(event, mode) {
+            event.preventDefault();
+            document.querySelectorAll('.mode-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.mode-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(mode).classList.add('active');
+            event.target.classList.add('active');
+
+            if (mode === 'glossary' && !document.getElementById('glossary-list').innerHTML) {
+                loadGlossary();
+            }
+            if (mode === 'scenarios' && !document.getElementById('scenarios-list').innerHTML) {
+                loadScenarios();
+            }
+            if (mode === 'analytics' && !document.getElementById('analytics-content').innerHTML) {
+                loadAnalytics();
+            }
+        }
+
+        function loadQuiz() {
+            const q = quizData[currentQuestion];
+            let html = `<div class="question-card">
+                <div class="question-text">Question ${currentQuestion + 1}: ${q.question}</div>
+                <div class="options">`;
+
+            q.options.forEach((opt, i) => {
+                html += `<div class="option" onclick="selectAnswer(${i})" id="opt-${i}">${opt}</div>`;
+            });
+
+            html += `</div></div>`;
+            document.getElementById('quiz-container').innerHTML = html;
+        }
+
+        function selectAnswer(index) {
+            const q = quizData[currentQuestion];
+            const correct = index === q.correct;
+
+            document.querySelectorAll('.option').forEach(el => {
+                el.classList.add('disabled');
+                el.style.pointerEvents = 'none';
+            });
+            document.getElementById(`opt-${index}`).classList.add(correct ? 'correct' : 'incorrect');
+            if (!correct) document.getElementById(`opt-${q.correct}`).classList.add('correct');
+
+            if (correct) score++;
+            answered.push(correct);
+
+            let html = `<div class="feedback ${correct ? 'correct' : 'incorrect'}">
+                <strong>${correct ? '✓ Correct!' : '✗ Incorrect'}</strong> — ${q.explanation}
+            </div>`;
+
+            if (currentQuestion < quizData.length - 1) {
+                html += `<button class="btn-primary" style="margin-top: 1rem;" onclick="nextQuestion()">Next Question →</button>`;
+            } else {
+                html += `<button class="btn-primary" style="margin-top: 1rem;" onclick="endQuiz()">See Results →</button>`;
+            }
+
+            document.getElementById('quiz-container').innerHTML += html;
+            updateStats();
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            loadQuiz();
+            window.scrollTo(0, 0);
+        }
+
+        function endQuiz() {
+            const percent = Math.round((score / quizData.length) * 100);
+            let message = '';
+
+            if (percent >= 80) {
+                message = '🌟 Excellent work! You have a strong understanding of YouTube marketing strategies.';
+            } else if (percent >= 60) {
+                message = '📚 Good foundation! Review the glossary and scenarios to reinforce your learning.';
+            } else {
+                message = '💪 Keep learning! Use the glossary, scenarios, and metrics sections to build your knowledge.';
+            }
+
+            let html = `<div class="completion-message">
+                <h2>Quiz Complete! 🎉</h2>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">${score}/${quizData.length}</div>
+                        <div class="stat-label">Final Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${percent}%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                </div>
+                <p>${message}</p>
+                <button class="btn-primary" onclick="resetQuiz()">Retake Quiz</button>
+            </div>`;
+
+            document.getElementById('quiz-container').innerHTML = html;
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = [];
+            loadQuiz();
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('quiz-score').textContent = score;
+            document.getElementById('quiz-question').textContent = `${currentQuestion + 1}/${quizData.length}`;
+            const percent = answered.length > 0 ? Math.round((score / answered.length) * 100) : 0;
+            document.getElementById('quiz-percent').textContent = percent + '%';
+            document.getElementById('progress').style.width = ((currentQuestion + 1) / quizData.length * 100) + '%';
+        }
+
+        function loadGlossary() {
+            let html = '';
+            glossaryData.forEach((item, i) => {
+                html += `<div class="glossary-item" onclick="toggleGlossaryItem(this)">
+                    <div class="glossary-term">${item.term}</div>
+                    <div class="glossary-def">${item.definition}</div>
+                </div>`;
+            });
+            document.getElementById('glossary-list').innerHTML = html;
+        }
+
+        function toggleGlossaryItem(el) {
+            el.classList.toggle('expanded');
+        }
+
+        function loadScenarios() {
+            let html = '';
+            scenariosData.forEach((s, i) => {
+                html += `<div class="scenario-item">
+                    <div class="scenario-title">${s.title}</div>
+                    <div class="scenario-desc">${s.description}</div>
+                    <div class="scenario-challenge"><strong>Challenge:</strong> ${s.challenge}</div>
+                    <p style="font-size: 13px; color: #6b7280; margin: 12px 0; font-style: italic;">💡 ${s.hint}</p>
+                    <p style="font-size: 12px; color: #9ca3af; margin-top: 12px;">Think about how chapter concepts apply to this scenario.</p>
+                </div>`;
+            });
+            document.getElementById('scenarios-list').innerHTML = html;
+        }
+
+        function loadAnalytics() {
+            let html = '';
+            const panels = ['Overview', 'Content', 'Audience'];
+
+            panels.forEach(panel => {
+                const metrics = analyticsData.filter(m => m.panel === panel);
+                html += `<div class="analytics-panel">
+                    <h4>${panel} Panel</h4>`;
+
+                metrics.forEach(m => {
+                    html += `<div class="glossary-item" onclick="this.classList.toggle('expanded')">
+                        <div class="glossary-term">${m.metric}</div>
+                        <div class="glossary-def">${m.definition}</div>
+                    </div>`;
+                });
+
+                html += `</div>`;
+            });
+
+            document.getElementById('analytics-content').innerHTML = html;
+        }
+
+        // Initialize
+        loadQuiz();
+        updateStats();
+    </script>
+
+
+</body></html>
